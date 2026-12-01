@@ -386,14 +386,15 @@
             sensor-bindings = <&inc_dec_kp F18 F17 &inc_dec_kp KP_PLUS KP_MINUS>;
         };
 
-        // MIDIレイヤーで左親指を長押ししている間だけ有効。Navigation レイヤーと同じ配置。
+        // MIDIレイヤーで左親指を長押ししている間だけ有効。左手は Navigation レイヤーと同じ配置＋ ↑ の両隣に , と .
+        // 右手は Logic のショートカット：Q=クオンタイズ / M=ミュート / S=ソロ
         // （Navigation(1) は MIDI(8) より番号が小さく隠れてしまうため、MIDI より上に複製している）
         MIDI_Nav_layer {
             display-name = "MIDI Nav";
             bindings = <
-&kp ESC       &kp HOME      &none                     &kp UP                    &none                 &kp PG_UP                           &none   &none  &none  &none  &none  &none
-&none         &kp END       &kp LEFT_ARROW            &kp DOWN                  &kp RIGHT_ARROW       &kp PAGE_DOWN                       &none   &none  &none  &none  &none  &none
-&none         &none         &kp LS(LC(LG(NUMBER_4)))  &kp LS(LC(LG(NUMBER_3)))  &kp LS(LG(NUMBER_4))  &kp LS(LG(NUMBER_3))  &trans  &trans  &none   &none  &none  &none  &none  &none
+&kp ESC       &kp HOME      &kp COMMA                 &kp UP                    &kp DOT               &kp PG_UP                           &none   &none  &none  &none  &none  &none
+&none         &kp END       &kp LEFT_ARROW            &kp DOWN                  &kp RIGHT_ARROW       &kp PAGE_DOWN                       &none   &kp Q  &none  &none  &none  &none
+&none         &none         &kp LS(LC(LG(NUMBER_4)))  &kp LS(LC(LG(NUMBER_3)))  &kp LS(LG(NUMBER_4))  &kp LS(LG(NUMBER_3))  &trans  &trans  &none   &kp M  &kp S  &none  &none  &none
 &none         &trans        &trans                    &trans                    &trans                &trans                              &trans  &trans &none  &trans &none  &none
             >;
 
