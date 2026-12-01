@@ -166,14 +166,6 @@
             bindings = <&kp F20>, <&to BASE>;
         };
 
-        // 左つまみ押し込み（MIDIレイヤー）：1回=オクターブを基準に戻す(F16) / 2回=通常レイヤーへ
-        td_midi: td_midi {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <250>;
-            bindings = <&kp F16>, <&midi_off>;
-        };
-
         // ---------------- [MIDI] ここまで ----------------
     };
 
@@ -357,7 +349,7 @@
             //
             // | メトロ| C#3 | D#3 |     | F#3 | G#3 |              | A#3 |      | C#4 | D#4 |     | F#4 |
             // | B2  | C3  | D3  | E3  | F3  | G3  |              | A3  | B3   | C4  | D4  | E4  | F4  |
-            // | B1  | C2  | D2  | E2  | F2  | G2  |oct/exit| Rec | A2  | B2   | C3  | D3  | E3  | F3  |
+            // | B1  | C2  | D2  | E2  | F2  | G2  |  exit  | Rec | A2  | B2   | C3  | D3  | E3  | F3  |
             // |     |Shift| Alt |  ⌘  |Space|方向キー(長押し)    | Del | Ret  |     | Alt |サイクル|   |
             //
             // ・上段は「黒鍵」。♯ は元の音の真上（C の上に C#）。E と B の上は空き
@@ -366,14 +358,14 @@
             // ・⌘ は左親指。⌘を押している間は、ツールがどのキーも
             //   通常レイヤーの文字に置き換えるので ⌘C / ⌘V / ⌘X / ⌘A / ⌘S などがそのまま使える
             // ・左親指の内側：長押し中は方向キーのレイヤー（MIDI_Nav = Navigation と同じ配置）
-            // ・左つまみ：回転=オクターブ上下(F18/F17)、押し込み 1回=オクターブ基準(F16) / 2回=Baseへ
+            // ・左つまみ：回転=オクターブ上下(F18/F17)、押し込み=Baseへ戻る（Base で押すと MIDI に入る）
             // ・右つまみ：回転=ベロシティ上下(KP_PLUS/KP_MINUS)、押し込み=録音(R)
             // ・全ノートオフは専用キーなし（レイヤーを抜ける / Logic が背面に回ると自動、メニューバーからも可）
 
             bindings = <
 &kp K      &kp Q        &kp W      &none      &kp N4     &kp T                                &kp Y      &none      &kp I      &kp O         &none       &kp P
 &kp N2     &kp A        &kp S      &kp D      &kp F      &kp G                                &kp H      &kp J      &kp N3     &kp L         &kp SEMI    &kp SQT
-&kp KP_N1  &kp KP_N2    &kp KP_N3  &kp KP_N4  &kp KP_N5  &kp KP_N6     &td_midi  &kp R        &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_N0     &kp KP_DOT  &kp KP_MULTIPLY
+&kp KP_N1  &kp KP_N2    &kp KP_N3  &kp KP_N4  &kp KP_N5  &kp KP_N6     &midi_off &kp R        &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_N0     &kp KP_DOT  &kp KP_MULTIPLY
 &none      &kp LSHIFT   &kp LALT   &kp LGUI   &kp SPACE  &mo MIDI_NAV                         &kp BSPC   &kp RET    &none      &kp RALT      &kp C       &none
             >;
 
