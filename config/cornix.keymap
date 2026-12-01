@@ -24,6 +24,8 @@
 #define NAVI   5
 #define NUM    6
 #define DEBUG  7
+#define MIDI     8   // [MIDI] keymap の 9 番目のレイヤー
+#define MIDI_NAV 9   // [MIDI] MIDIレイヤー中に長押しで使う方向キーレイヤー（10 番目）
 
 // https://github.com/urob/zmk-config/tree/main#timeless-homerow-mods
 
@@ -143,6 +145,36 @@
             quick-tap-ms = <125>;
             require-prior-idle-ms = <120>;
         };
+
+        // ---------------- [MIDI] ここから追加 ----------------
+
+        // MIDIレイヤーへ入る：レイヤー切替と同時に F19 を送り、Mac側ツールを MIDI モードにする
+        midi_on: midi_on {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&to MIDI>, <&kp F19>;
+        };
+
+        // MIDIレイヤーから出る：F20 を送ってツールを通常モードに戻し、Baseへ
+        midi_off: midi_off {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <10>;
+            bindings = <&kp F20>, <&to BASE>;
+        };
+
+        // 左つまみ押し込み（MIDIレイヤー）：1回=オクターブを基準に戻す(F16) / 2回=通常レイヤーへ
+        td_midi: td_midi {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&kp F16>, <&midi_off>;
+        };
+
+        // ---------------- [MIDI] ここまで ----------------
     };
 
     /*
@@ -188,7 +220,7 @@
             bindings = <
 &kp TAB         &kp Q               &kp W             &kp E             &kp R              &kp T                           &kp Y          &kp U        &kp I            &kp O          &kp P                  &kp DEL
 &kp LEFT_GUI    &hm_l LEFT_GUI A    &hm LEFT_SHIFT S  &hm LEFT_ALT D    &hm LCTRL F        &kp G                           &kp H          &hm RCTRL J  &hm RIGHT_ALT K  &hm RSHFT L    &hm_r RIGHT_GUI MINUS  &kp RIGHT_GUI
-&kp LEFT_SHIFT  &hm_l LEFT_SHIFT Z  &kp X             &kp C             &kp V              &kp B             &none  &none  &kp N          &kp M        &kp COMMA        &kp DOT        &kp SLASH              &kp RIGHT_SHIFT
+&kp LEFT_SHIFT  &hm_l LEFT_SHIFT Z  &kp X             &kp C             &kp V              &kp B             &midi_on  &none  &kp N          &kp M        &kp COMMA        &kp DOT        &kp SLASH              &kp RIGHT_SHIFT
 &none           &kp LEFT_SHIFT      &kp LEFT_ALT      &lt 4 LANGUAGE_2  &lt2space 2 SPACE  &lt 1 LANGUAGE_1                &kp BACKSPACE  &lt 3 ENTER  &none            &kp RIGHT_ALT  &none                  &none
             >;
 
@@ -315,5 +347,52 @@
 &none       &none         &none         &none         &none         &none                         &none        &none  &kp N7  &none  &none  &none
             >;
         };
+
+        // ---------------- [MIDI] ここから追加 ----------------
+        MIDI_layer {
+            display-name = "MIDI";
+
+            // 音名は Logic 表記（中央C = C3）。ここで送るキーコードは Mac側ツール(CornixMIDI)が音に変換する。
+            // 対応表は CornixMIDI/config.default.json の "notes"。
+            //
+            // | メトロ| C#3 | D#3 |     | F#3 | G#3 |              | A#3 |      | C#4 | D#4 |     | F#4 |
+            // | B2  | C3  | D3  | E3  | F3  | G3  |              | A3  | B3   | C4  | D4  | E4  | F4  |
+            // | B1  | C2  | D2  | E2  | F2  | G2  |oct/exit| Rec | A2  | B2   | C3  | D3  | E3  | F3  |
+            // |     |Shift| Alt |  ⌘  |Space|方向キー(長押し)    | Del | Ret  |     | Alt |サイクル|   |
+            //
+            // ・上段は「黒鍵」。♯ は元の音の真上（C の上に C#）。E と B の上は空き
+            // ・メトロノーム(K) は左上（Tab の位置）
+            // ・左手ホーム段 C3〜F3 と 右手下段 C3〜F3 は同じ音 → 有線(左)/無線(右)の遅延比較用
+            // ・⌘ は左親指。⌘を押している間は、ツールがどのキーも
+            //   通常レイヤーの文字に置き換えるので ⌘C / ⌘V / ⌘X / ⌘A / ⌘S などがそのまま使える
+            // ・左親指の内側：長押し中は方向キーのレイヤー（MIDI_Nav = Navigation と同じ配置）
+            // ・左つまみ：回転=オクターブ上下(F18/F17)、押し込み 1回=オクターブ基準(F16) / 2回=Baseへ
+            // ・右つまみ：回転=ベロシティ上下(KP_PLUS/KP_MINUS)、押し込み=録音(R)
+            // ・全ノートオフは専用キーなし（レイヤーを抜ける / Logic が背面に回ると自動、メニューバーからも可）
+
+            bindings = <
+&kp K      &kp Q        &kp W      &none      &kp N4     &kp T                                &kp Y      &none      &kp I      &kp O         &none       &kp P
+&kp N2     &kp A        &kp S      &kp D      &kp F      &kp G                                &kp H      &kp J      &kp N3     &kp L         &kp SEMI    &kp SQT
+&kp KP_N1  &kp KP_N2    &kp KP_N3  &kp KP_N4  &kp KP_N5  &kp KP_N6     &td_midi  &kp R        &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_N0     &kp KP_DOT  &kp KP_MULTIPLY
+&none      &kp LSHIFT   &kp LALT   &kp LGUI   &kp SPACE  &mo MIDI_NAV                         &kp BSPC   &kp RET    &none      &kp RALT      &kp C       &none
+            >;
+
+            sensor-bindings = <&inc_dec_kp F18 F17 &inc_dec_kp KP_PLUS KP_MINUS>;
+        };
+
+        // MIDIレイヤーで左親指を長押ししている間だけ有効。Navigation レイヤーと同じ配置。
+        // （Navigation(1) は MIDI(8) より番号が小さく隠れてしまうため、MIDI より上に複製している）
+        MIDI_Nav_layer {
+            display-name = "MIDI Nav";
+            bindings = <
+&kp ESC       &kp HOME      &none                     &kp UP                    &none                 &kp PG_UP                           &none   &none  &none  &none  &none  &none
+&none         &kp END       &kp LEFT_ARROW            &kp DOWN                  &kp RIGHT_ARROW       &kp PAGE_DOWN                       &none   &none  &none  &none  &none  &none
+&none         &none         &kp LS(LC(LG(NUMBER_4)))  &kp LS(LC(LG(NUMBER_3)))  &kp LS(LG(NUMBER_4))  &kp LS(LG(NUMBER_3))  &trans  &trans  &none   &none  &none  &none  &none  &none
+&none         &trans        &trans                    &trans                    &trans                &trans                              &trans  &trans &none  &trans &none  &none
+            >;
+
+            sensor-bindings = <&inc_dec_kp F18 F17 &inc_dec_kp KP_PLUS KP_MINUS>;
+        };
+        // ---------------- [MIDI] ここまで ----------------
     };
 };
