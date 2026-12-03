@@ -227,7 +227,7 @@
 &kp TAB         &kp Q               &kp W             &kp E             &kp R              &kp T                           &kp Y          &kp U        &kp I            &kp O          &kp P                  &kp DEL
 &kp LEFT_GUI    &hm_l LEFT_GUI A    &hm LEFT_SHIFT S  &hm LEFT_ALT D    &hm LCTRL F        &kp G                           &kp H          &hm RCTRL J  &hm RIGHT_ALT K  &hm RSHFT L    &hm_r RIGHT_GUI MINUS  &kp RIGHT_GUI
 &kp LEFT_SHIFT  &hm_l LEFT_SHIFT Z  &kp X             &kp C             &kp V              &kp B             &midi_on  &none  &kp N          &kp M        &kp COMMA        &kp DOT        &kp SLASH              &kp RIGHT_SHIFT
-&none           &kp LEFT_SHIFT      &kp LEFT_ALT      &lt 4 LANGUAGE_2  &lt2space 2 SPACE  &lt 1 LANGUAGE_1                &kp BACKSPACE  &lt 3 ENTER  &none            &kp RIGHT_ALT  &none                  &none
+&midi_on        &kp LEFT_SHIFT      &kp LEFT_ALT      &lt 4 LANGUAGE_2  &lt2space 2 SPACE  &lt 1 LANGUAGE_1                &kp BACKSPACE  &lt 3 ENTER  &none            &kp RIGHT_ALT  &none                  &none
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
@@ -375,13 +375,14 @@
             // ・左つまみ：回転=オクターブ上下(F18/F17)、押し込み=Baseへ戻る（Base で押すと MIDI に入る）
             // ・右つまみ：回転=ベロシティ上下(KP_PLUS/KP_MINUS)、押し込み=録音(R)
             // ・全ノートオフは専用キーなし（レイヤーを抜ける / Logic が背面に回ると自動、メニューバーからも可）
-            // ・N5〜N9, N0 はドラム専用キー（メロディでは鳴らない。ドラムモードで音を割り当てられる）
+            // ・N5〜N7, N9, N0 はリズム専用キー（メロディでは鳴らない。リズムモードで音を割り当てられる）
+            // ・左の最下段のいちばん外側：MIDI から出る（Base では MIDI に入る）。左つまみの押し込みと同じ
 
             bindings = <
 &kp K      &kp Q        &kp W      &kp N5     &kp N4     &kp T                                &kp Y      &kp N6     &kp I      &kp O         &kp N7      &kp P
 &kp N2     &kp A        &kp S      &kp D      &kp F      &kp G                                &kp H      &kp J      &kp N3     &kp L         &kp SEMI    &kp SQT
 &kp KP_N1  &kp KP_N2    &kp KP_N3  &kp KP_N4  &kp KP_N5  &kp KP_N6     &midi_off &kp R        &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_N0     &kp KP_DOT  &kp KP_MULTIPLY
-&kp N8     &kp LSHIFT   &kp LALT   &kp LGUI   &kp SPACE  &midi_nav                            &kp BSPC   &kp RET    &kp N9     &kp RALT      &kp C       &kp N0
+&midi_off  &kp LSHIFT   &kp LALT   &kp LGUI   &kp SPACE  &midi_nav                            &kp BSPC   &kp RET    &kp N9     &kp RALT      &kp C       &kp N0
             >;
 
             sensor-bindings = <&inc_dec_kp F18 F17 &inc_dec_kp KP_PLUS KP_MINUS>;
@@ -396,7 +397,7 @@
 &kp ESC       &kp HOME      &kp COMMA                 &kp UP                    &kp DOT               &kp PG_UP                           &none   &none  &none  &none  &none  &none
 &none         &kp END       &kp LEFT_ARROW            &kp DOWN                  &kp RIGHT_ARROW       &kp PAGE_DOWN                       &none   &kp Q  &none  &none  &none  &none
 &none         &none         &kp LS(LC(LG(NUMBER_4)))  &kp LS(LC(LG(NUMBER_3)))  &kp LS(LG(NUMBER_4))  &kp LS(LG(NUMBER_3))  &trans  &trans  &none   &kp M  &kp S  &none  &none  &none
-&none         &trans        &trans                    &trans                    &trans                &trans                              &trans  &trans &none  &trans &none  &none
+&trans        &trans        &trans                    &trans                    &trans                &trans                              &trans  &trans &none  &trans &none  &none
             >;
 
             sensor-bindings = <&inc_dec_kp F18 F17 &inc_dec_kp KP_PLUS KP_MINUS>;
