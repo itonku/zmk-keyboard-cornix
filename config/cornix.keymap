@@ -40,6 +40,12 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
+// [MIDI] 左つまみの感度：1 目盛りで 1 回反応させる（ボード定義の steps = 80 は 1 目盛り 4 パルス想定。
+// Cornix のつまみは 1 目盛り 2 パルスのため 2 目盛りで 1 回になっていた）
+&left_encoder {
+    steps = <40>;
+};
+
 / {
     // Activate ADJUST layer by pressing raise and lower
 
